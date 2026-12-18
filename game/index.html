@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gilded Thorns — a 44-card duelling game of four gardens</title>
+<link rel="stylesheet" href="./styles/gilded-table.css">
+</head>
+<body>
+<div id="stage" aria-label="Gilded Thorns card game table">
+  <!-- Left rail: campaign ladder, score, battle log -->
+  <aside id="left-rail">
+    <div id="brand"><span class="c-thorn">▲</span><span class="c-ember">◆</span><span class="c-tide">●</span><span class="c-gilt">★</span>
+      <div id="brand-name">GILDED<br>THORNS</div>
+    </div>
+    <div class="rail-title">🏆 CAMPAIGN LADDER</div>
+    <div id="ladder"></div>
+    <div id="score-box"></div>
+    <div class="rail-title">📜 BATTLE LOG</div>
+    <div id="log" aria-live="polite"></div>
+  </aside>
+
+  <!-- Centre table: rival hand + board, your board + hand -->
+  <main id="table">
+    <div id="opp-hand" aria-label="Rival hand"></div>
+    <div id="opp-board" class="board-row" aria-label="Rival board"></div>
+    <div id="table-divider"><span id="rival-taunt"></span></div>
+    <div id="my-board" class="board-row" aria-label="Your board"></div>
+    <div id="my-hand" aria-label="Your hand"></div>
+  </main>
+
+  <!-- Right rail: heroes, intent, mana, controls -->
+  <aside id="right-rail">
+    <div id="enemy-hero-slot"></div>
+    <div id="enemy-mana"></div>
+    <div class="rail-title">👁 RIVAL INTENT — read &amp; counter it</div>
+    <div id="intent-box"></div>
+    <div id="hint-bar" role="status"></div>
+    <button id="end-turn-btn">END TURN ⏎</button>
+    <div id="player-mana"></div>
+    <div id="player-hero-slot"></div>
+    <div id="rail-buttons">
+      <button id="help-btn" title="How to play (H)">📖 Help</button>
+      <button id="mute-btn" title="Mute (M)">🔊 Sound</button>
+    </div>
+    <div id="keys-note">Keys 1–8 select · Enter play<br>Space end turn · Esc cancel</div>
+  </aside>
+
+  <div id="combo-banner" aria-live="polite"></div>
+  <div id="overlay"></div>
+  <p id="sr-status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
