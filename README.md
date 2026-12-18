@@ -47,4 +47,10 @@ live with WebAudio; card art is procedural SVG.
 | `serve.ts` | local static server for `game/` |
 
 Screenshots: `?shot=cover|title|combo|end&seed=7`. Self-test: `?autotest=1`
-(greedy player vs the real AI through a draft into match 2).
+(fixed seed 7, deterministic: a greedy bot must win match 1, draft a card and
+finish match 2 through the real rules/AI, with a playable 1-mana opening card
+in both matches — `ok` is false otherwise; result in `#autotest-result`).
+
+Entry title (166 characters):
+
+> GILDED THORNS — 44 original cards, 4 shape-and-colour factions ▲◆●★, bond combos + FULL BLOOM, readable AI intent, draft rewards, 5-rival campaign ladder, synth sound

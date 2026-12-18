@@ -100,8 +100,9 @@ export function endHtml(state, victory) {
       <div class="fate fate-lose ${victory ? 'dim' : 'earned'}">
         <div class="fate-title">💀 DEFEAT</div>
         <div class="fate-big">♥ 0 &nbsp;·&nbsp; ${rival.face} ${rival.name}</div>
-        <div class="fate-lines">Matches lost ${state.losses} · fell at Rival ${state.rung + 1}/5<br>
-        ${victory ? 'The fate you dodged — this time.' : 'Draft earlier, guard the intent, try again.'}<br>
+        <div class="fate-lines">${victory
+          ? `Matches lost ${state.losses} · undefeated run<br>The fate you dodged — this time.`
+          : `Matches lost ${state.losses} · fell at Rival ${state.rung + 1}/5<br>Draft earlier, guard the intent, try again.`}<br>
         Every defeat teaches the garden.</div>
       </div>
     </div>

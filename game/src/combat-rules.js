@@ -87,11 +87,16 @@ function applyBond(state, side, unit, events) {
   const kin = side.board.filter((u) => u.faction === unit.faction && u.uid !== unit.uid);
   if (kin.length === 0) return;
   unit.atk += 1; unit.hp += 1; unit.maxHp += 1;
-  state.combo += 1;
-  if (side.isPlayer) state.score += 10;
   const f = FACTIONS[unit.faction];
-  events.push({ kind: 'combo', uid: unit.uid, text: `${f.shape} ${f.name.toUpperCase()} BOND +1/+1 · COMBO ×${state.combo}` });
-  log(events, `${f.shape} ${f.name} BOND! ${unit.name} gains +1/+1 (combo ×${state.combo}).`);
+  if (side.isPlayer) { // the combo counter is the player's achievement only
+    state.combo += 1;
+    state.score += 10;
+    events.push({ kind: 'combo', uid: unit.uid, text: `${f.shape} ${f.name.toUpperCase()} BOND +1/+1 · COMBO ×${state.combo}` });
+    log(events, `${f.shape} ${f.name} BOND! ${unit.name} gains +1/+1 (your combo ×${state.combo}).`);
+  } else {
+    events.push({ kind: 'combo', uid: unit.uid, text: `${f.shape} RIVAL ${f.name.toUpperCase()} BOND +1/+1` });
+    log(events, `${f.shape} Rival ${f.name} BOND! ${unit.name} gains +1/+1.`);
+  }
   if (kin.length >= 2) {
     log(events, `🌸 FULL BLOOM! Three ${f.name} allies — draw a card, heal 2.`);
     events.push({ kind: 'combo', uid: unit.uid, text: '🌸 FULL BLOOM COMBO — draw + heal 2' });

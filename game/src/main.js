@@ -19,7 +19,7 @@ import { setupCoverShot, setupComboShot, setupEndShot } from './shot-states.js';
 
 const params = new URLSearchParams(location.search);
 const seed = Number(params.get('seed')) || 20261218;
-const rng = makeRng(seed);
+let rng = makeRng(seed);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const state = {
@@ -130,12 +130,17 @@ function startMatch() {
   state.log = [];
   const events = [];
   drawCards(state.player, 5, (t) => events.push({ kind: 'log', text: t }));
-  if (!state.player.hand.some((c) => c.cost <= 2)) { // opening mulligan: never start dead
+  // Opening mulligan: turn 1 has 1 mana, so guarantee a cost-1 card in hand —
+  // the first turn is never dead. (Every deck keeps its five cost-1 starters.)
+  for (let tries = 0; tries < 40 && !state.player.hand.some((c) => c.cost <= 1); tries++) {
     state.player.deck.push(...state.player.hand.map((c) => c.id));
     state.player.hand = [];
-    state.player.deck = state.player.deck.sort(() => rng() - 0.5);
+    for (let i = state.player.deck.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [state.player.deck[i], state.player.deck[j]] = [state.player.deck[j], state.player.deck[i]];
+    }
     drawCards(state.player, 5, (t) => events.push({ kind: 'log', text: t }));
-    logLine('🃏 Mulligan — no early play, redrawn opening hand.');
+    if (tries === 0) logLine('🃏 Mulligan — no 1-mana play, redrawn opening hand.');
   }
   drawCards(state.enemy, 5, (t) => events.push({ kind: 'log', text: t }));
   beginTurn(state, state.player, events, { draw: false });
@@ -405,13 +410,22 @@ function fitStage() {
 }
 window.addEventListener('resize', fitStage);
 
-// Scripted self-test: greedy player vs the real AI through the real rules,
-// across a draft pick into match 2. Result lands in #autotest-result + title.
+// Scripted self-test (fixed seed 7, deterministic): a greedy bot plays through
+// the real rules and AI, must WIN match 1, draft a card, then finish match 2,
+// with a playable 1-mana opening card in both matches — otherwise ok=false.
+// Result lands in #autotest-result + document.title.
 async function runSelfTest() {
-  const report = { seed, steps: [] };
+  rng = makeRng(7);
+  const report = { seed: 7, steps: [] };
   try {
     startCampaign();
+    report.openings = [];
     for (let match = 0; match < 2; match++) {
+      report.openings.push({
+        match: match + 1, mana: state.player.mana,
+        minHandCost: Math.min(...state.player.hand.map((c) => c.cost)),
+        hand: state.player.hand.map((c) => `${c.name}(${c.cost})`),
+      });
       let guard = 0;
       while (!matchWinner(state) && guard++ < 80) {
         // play every affordable unit, cast simple spells, attack with everything
@@ -484,7 +498,12 @@ async function runSelfTest() {
       if (ui.phase === 'draft') { handlers.onDraft(0); report.steps.push({ drafted: state.playerDeckIds.length, rung: state.rung }); }
       else break;
     }
-    report.ok = report.steps.length > 0 && report.steps[0].winner !== null;
+    report.ok =
+      report.steps.some((x) => x.match === 1 && x.winner === 'player') &&
+      report.steps.some((x) => x.drafted === 31) &&
+      report.steps.some((x) => x.match === 2 && x.winner !== null) &&
+      report.openings.length === 2 &&
+      report.openings.every((o) => o.minHandCost <= o.mana);
   } catch (err) {
     report.ok = false;
     report.error = String(err && err.stack || err);

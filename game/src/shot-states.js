@@ -76,16 +76,18 @@ export function setupComboShot(state) {
   return { banner: '🌸 FULL BLOOM COMBO — draw + heal 2', message: '“Everything here has a price. Including you.”', selectAttacker: 'thorn-queen' };
 }
 
-// End: campaign won with one defeat on the ledger — both fates readable.
+// End: campaign won undefeated (a loss ends the run, so 5 wins = 0 losses);
+// the DEFEAT panel shows the fate dodged. Deck is 34 after four draft picks.
 export function setupEndShot(state) {
   state.rung = 4; state.turn = 11; state.score = 1284; state.combo = 9;
-  state.wins = 5; state.losses = 1;
+  state.wins = 5; state.losses = 0; // a loss ends the campaign: 5 wins means 0 losses
   Object.assign(state.player, { hp: 9, maxHp: 24, mana: 0, maxMana: 8 });
   Object.assign(state.enemy, { name: 'VESKAR, THE GILDED THORN', hp: 0, maxHp: 38, mana: 0, maxMana: 8 });
   state.player.board = [unit('thorn-queen', { atk: 8, hp: 6 }), unit('ember-dragon', { hp: 5 }), unit('gilt-phoenix', { atk: 10, hp: 4 })];
   state.enemy.board = [unit('gilt-emperor', { hp: 3 })];
   state.player.hand = hand(['spell-crown', 'tide-sovereign']);
   state.enemy.hand = hand(['ember-dragon']);
+  state.playerDeckIds = [...state.playerDeckIds, 'thorn-queen', 'ember-dragon', 'tide-sovereign', 'gilt-phoenix'];
   state.log = ['⚔ Queen of Thorns strikes VESKAR for 8!', '💥 VESKAR takes 8 damage — 0 HP left.', '🏆 VICTORY — the throne is yours!'];
   return { victory: true };
 }
