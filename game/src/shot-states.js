@@ -32,6 +32,10 @@ export function setupCoverShot(state) {
   ];
   state.player.hand = hand(['ember-rider', 'spell-spark', 'tide-siren', 'gilt-duchess', 'thorn-queen', 'spell-tide']);
   state.enemy.hand = hand(['tide-whale', 'spell-frost', 'tide-oracle', 'spell-mirror', 'thorn-ancient']);
+  // Two wins = two draft picks: deck is 32, and turn 7 draw piles are spent.
+  state.playerDeckIds = [...state.playerDeckIds, 'thorn-queen', 'tide-sovereign'];
+  state.player.deck = state.player.deck.slice(0, 19);
+  state.enemy.deck = state.enemy.deck.slice(0, 9);
   state.log = [
     '🌊 Mother Undertow plays Undertow Serpent (4/5) for 4 mana.',
     '▲ Thorn BOND! Mossback Stag gains +1/+1 (combo ×4).',
@@ -54,7 +58,7 @@ export function setupComboShot(state) {
   Object.assign(state.enemy, { name: 'Duchess Auria', hp: 14, maxHp: 32, mana: 2, maxMana: 8 });
   state.enemy.board = [
     unit('gilt-colossus', { hp: 7 }), unit('gilt-lion', { atk: 7, hp: 3 }),
-    unit('ember-witch', { hp: 2 }), unit('gilt-duchess', { hp: 5 }), unit('tide-warden', { hp: 4, frozen: true }),
+    unit('ember-witch', { hp: 2 }), unit('gilt-duchess', { atk: 6, hp: 6 }), unit('tide-warden', { hp: 4, frozen: true }),
   ];
   state.player.board = [
     unit('thorn-ancient', { atk: 6, hp: 9, ready: true }), unit('thorn-queen', { atk: 8, hp: 7, ready: true }),
@@ -63,8 +67,12 @@ export function setupComboShot(state) {
   ];
   state.player.hand = hand(['spell-rain', 'ember-dragon', 'spell-bloom', 'gilt-phoenix', 'tide-whale', 'spell-crown', 'gilt-page']);
   state.enemy.hand = hand(['gilt-emperor', 'spell-bribe', 'spell-feast', 'gilt-phoenix']);
+  // Three wins = three draft picks: deck is 33, turn 9 draw piles are spent.
+  state.playerDeckIds = [...state.playerDeckIds, 'thorn-queen', 'ember-dragon', 'tide-sovereign'];
+  state.player.deck = state.player.deck.slice(0, 16);
+  state.enemy.deck = state.enemy.deck.slice(0, 7);
   state.log = [
-    '★ Gilt BOND! Gilded Duchess gains +1/+1 (combo ×5).',
+    '★ Rival Gilt BOND! Gilded Duchess gains +1/+1.',
     '▲ Thorn BOND! Queen of Thorns gains +1/+1 (combo ×6).',
     '🌸 FULL BLOOM! Three Thorn allies — draw a card, heal 2.',
     '❄ Mist Siren CHILL — Lantern Warden is frozen!',
@@ -88,6 +96,8 @@ export function setupEndShot(state) {
   state.player.hand = hand(['spell-crown', 'tide-sovereign']);
   state.enemy.hand = hand(['ember-dragon']);
   state.playerDeckIds = [...state.playerDeckIds, 'thorn-queen', 'ember-dragon', 'tide-sovereign', 'gilt-phoenix'];
+  state.player.deck = state.player.deck.slice(0, 14);
+  state.enemy.deck = state.enemy.deck.slice(0, 5);
   state.log = ['⚔ Queen of Thorns strikes VESKAR for 8!', '💥 VESKAR takes 8 damage — 0 HP left.', '🏆 VICTORY — the throne is yours!'];
   return { victory: true };
 }
